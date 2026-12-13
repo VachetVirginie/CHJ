@@ -223,10 +223,7 @@ function renderGallery() {
       <div class="artiste-inner">
         <div class="artiste-portrait">
           <div class="artiste-frame">
-            <picture>
-              <source type="image/avif" srcset="/images/thumbs/ch-800.avif 800w, /images/thumbs/ch-1200.avif 1200w" sizes="(min-width: 1000px) 480px, 92vw" />
-              <img src="/images/thumbs/ch-800.jpg" srcset="/images/thumbs/ch-800.jpg 800w, /images/ch.jpg 1481w" sizes="(min-width: 1000px) 480px, 92vw" alt="Charles H Jaillard" loading="lazy" decoding="async" data-orig="/images/ch.jpg" onerror="imageFallback(this)" />
-            </picture>
+            <img src="/images/thumbs/ch-800.jpg" srcset="/images/thumbs/ch-800.jpg 800w, /images/ch.jpg 1481w" sizes="(min-width: 1000px) 480px, 92vw" alt="Charles H Jaillard" loading="lazy" decoding="async" data-orig="/images/ch.jpg" onerror="imageFallback(this)" />
           </div>
         </div>
         <div class="artiste-body">
@@ -789,8 +786,6 @@ function thumbPaths(localPath) {
   if (!match) return null;
   const base = "/images/thumbs/" + match[1];
   return {
-    avif: base + "-800.avif",
-    avifLarge: base + "-1200.avif",
     jpg: base + "-800.jpg"
   };
 }
@@ -816,8 +811,7 @@ function imageHtml(item, className, opts = {}) {
   if (!thumbs) return `<img ${attrs} src="${escapeAttr(local || remote)}" />`;
   const sizes = escapeAttr(opts.sizes || "(min-width: 1200px) 380px, (min-width: 640px) 31vw, 92vw");
   const srcset = `${escapeAttr(thumbs.jpg)} 800w, ${escapeAttr(local)} 1400w`;
-  const avifSrcset = `${escapeAttr(thumbs.avif)} 800w, ${escapeAttr(thumbs.avifLarge)} 1200w`;
-  return `<picture><source type="image/avif" srcset="${avifSrcset}" sizes="${sizes}" /><img ${attrs} src="${escapeAttr(thumbs.jpg)}" srcset="${srcset}" sizes="${sizes}" /></picture>`;
+  return `<img ${attrs} src="${escapeAttr(thumbs.jpg)}" srcset="${srcset}" sizes="${sizes}" />`;
 }
 
 function renderLoading() {
